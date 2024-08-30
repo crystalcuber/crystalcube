@@ -1,33 +1,44 @@
-import { NoToneMapping } from "three"
-import { Canvas } from '@react-three/fiber'
+import { NoToneMapping } from "three";
+import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import type { RotationMove, Face, Mask, MoveSeq, Piece } from "src/lib/types"
-import { applyMoves, getFaceletCubeEO, applyMask, invertMoves } from 'src/lib';
-import { SOLVED_FACELET_CUBE } from "src/lib/constants"
-import Cubie, { CubieFacelets } from "./Cubie"
+import type { RotationMove, Face, Mask, MoveSeq, Piece } from "src/lib/types";
+import { applyMoves, getFaceletCubeEO, applyMask, invertMoves } from "src/lib";
+import { SOLVED_FACELET_CUBE } from "src/lib/constants";
+import Cubie, { CubieFacelets } from "./Cubie";
 
 interface CubieData {
-  name: Piece
-  position: [number, number, number]
-  cubieFacelets: CubieFacelets
-  oriented?: boolean
-  label?: Face
+  name: Piece;
+  position: [number, number, number];
+  cubieFacelets: CubieFacelets;
+  oriented?: boolean;
+  label?: Face;
 }
 
 interface CubeProps {
-  moves?: MoveSeq
-  mask?: Mask
-  showEO?: boolean
-  preRotation?: Array<RotationMove>
+  moves?: MoveSeq;
+  mask?: Mask;
+  showEO?: boolean;
+  preRotation?: Array<RotationMove>;
 }
 
-export default function Cube({ moves = [], mask, showEO, preRotation = [] }: CubeProps) {
-  const solvedFaceletState =
-    mask
-    ? applyMoves(applyMask(applyMoves([...SOLVED_FACELET_CUBE], preRotation), mask), invertMoves(preRotation))
-    : [...SOLVED_FACELET_CUBE]
-  const facelets = applyMoves(solvedFaceletState, moves)
-  const eo = showEO ? getFaceletCubeEO(facelets) : Array<boolean>(12).fill(true)
+/** @deprecated Use CubeV2 instead */
+export default function Cube({
+  moves = [],
+  mask,
+  showEO,
+  preRotation = [],
+}: CubeProps) {
+  const solvedFaceletState = mask
+    ? applyMoves(
+        applyMask(applyMoves([...SOLVED_FACELET_CUBE], preRotation), mask),
+        invertMoves(preRotation)
+      )
+    : [...SOLVED_FACELET_CUBE];
+  const facelets = applyMoves(solvedFaceletState, moves);
+  const eo = showEO
+    ? getFaceletCubeEO(facelets)
+    : Array<boolean>(12).fill(true);
+  // prettier-ignore
   const cubies: Array<CubieData> = [
     { name: "DBL",                   position: [-1, -1, -1], cubieFacelets: { D: facelets[51], B: facelets[44], L: facelets[33] } },
     { name: "DL",  oriented: eo[ 9], position: [-1, -1,  0], cubieFacelets: { D: facelets[48], L: facelets[34] } },
@@ -58,10 +69,13 @@ export default function Cube({ moves = [], mask, showEO, preRotation = [] }: Cub
   ]
 
   return (
-    <Canvas camera={{ zoom: 2, position: [8, 8, 8] }} gl={{ antialias: true, toneMapping: NoToneMapping, pixelRatio: 2 }}>
+    <Canvas
+      camera={{ zoom: 2, position: [8, 8, 8] }}
+      gl={{ antialias: true, toneMapping: NoToneMapping, pixelRatio: 2 }}
+    >
       <OrbitControls
         minPolarAngle={Math.PI / 4}
-        maxPolarAngle={Math.PI * 3 / 4}
+        maxPolarAngle={(Math.PI * 3) / 4}
         minDistance={10}
         maxDistance={24}
         enablePan={false}
@@ -76,8 +90,8 @@ export default function Cube({ moves = [], mask, showEO, preRotation = [] }: Cub
             position={position}
             cubieFacelets={cubieFacelets}
           />
-        )
+        );
       })}
     </Canvas>
-  )
+  );
 }
