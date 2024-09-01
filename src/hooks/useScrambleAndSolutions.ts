@@ -5,6 +5,9 @@ import { useCallback, useEffect, useState } from "react";
 // Pass in an Options param to change the mode of the scrambler/solver
 // For example, for ZZ trainer you could pass in "EOCross" or "EOLine"
 // depending on the mode the user has selected
+/**
+ * @deprecated
+ */
 function useScrambleAndSolutions<MoveType, Options>(
   scrambler: (options: Options) => Promise<MoveType[]>, // TODO: Promise<MoveType[] | null> for failure
   solver: (scramble: MoveType[], options: Options) => Promise<MoveType[][]>,
