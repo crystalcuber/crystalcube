@@ -24,6 +24,7 @@ import { EOStepOptions, NUM_OF_MOVES_CONFIGS } from "./eoStepOptions";
 import { EOStep } from "./eoStepTypes";
 import { genReversePruningTable } from "src/lib/search";
 import { solveCube3x3, solveEntire3x3 } from "src/lib/puzzles/cube3x3/solvers";
+import random3x3Scramble from "src/lib/puzzles/cube3x3/scramble";
 
 export default async function scrambler(
   options: EOStepOptions
@@ -78,7 +79,7 @@ async function numOfMovesScramble(
     // TODO: cache these?
     const table = genReversePruningTable(puzzle, {
       pruningDepth: puzzleConfig.solverConfig.pruningDepth,
-      name: eoStep,
+      name: `${eoStep}-reverse`,
     });
 
     const scramble = sample(table[n]) ?? [];
@@ -172,9 +173,7 @@ async function randomScramble(
   solutionOrientation: CubeOrientation,
   shortScramble: boolean = false
 ): Promise<Move3x3[]> {
-  const scramble = (await randomScrambleForEvent("333"))
-    .toString()
-    .split(" ") as Move3x3[];
+  const scramble = await random3x3Scramble();
   if (shortScramble) {
     const preRotation = cubeOrientationToRotations(solutionOrientation);
     return await makeShortScramble(scramble, preRotation, eoStep, 4);

@@ -27,10 +27,10 @@ export default function KeyboardControls({
           isChecked={enableHotkeys}
           onChange={() => setEnableHotkeys(!enableHotkeys)}
         />
-        <Text fontSize="lg">enable</Text>
+        <Text>enable</Text>
       </HStack>
       <Box>
-        <UnorderedList fontSize="lg" opacity={enableHotkeys ? 1 : 0.5}>
+        <UnorderedList opacity={enableHotkeys ? 1 : 0.5}>
           <ListItem>
             <Kbd>space</Kbd>: reveal solution, next solution
           </ListItem>
