@@ -21,7 +21,7 @@
     "@types/three": "^0.152.1",
     "comlink": "^4.4.1",
     "cubing": "^0.35.6",
-    "framer-motion": "^10.12.16",
+    "framer-motion": "^14.14.0",
     "immer": "^10.0.2",
     "jotai": "^1.13.0",
     "lodash": "^4.17.21",
